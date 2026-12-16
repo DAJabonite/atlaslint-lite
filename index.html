@@ -1,0 +1,2652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="assetpreflight-edition" content="lite">
+  <title>SpriteForge &amp; AssetPack Preflight</title>
+  <style>
+:root {
+  color-scheme: dark;
+  --bg-canvas: #0d1017;
+  --bg-panel: #141923;
+  --bg-elevated: #1b2230;
+  --bg-hover: #232b3c;
+  --border: #2a3346;
+  --border-strong: #3a4660;
+  --text-primary: #f1f5f9;
+  --text-secondary: #9aa7bd;
+  --text-muted: #72809a;
+  --accent: #38bdf8;
+  --accent-hover: #7dd3fc;
+  --accent-fg: #082032;
+  --pass: #22c55e;
+  --pass-bg: rgba(34, 197, 94, 0.14);
+  --warn: #f59e0b;
+  --warn-bg: rgba(245, 158, 11, 0.14);
+  --fail: #ef4444;
+  --fail-bg: rgba(239, 68, 68, 0.14);
+  --info-bg: rgba(56, 189, 248, 0.14);
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  accent-color: var(--accent);
+  scrollbar-color: var(--border-strong) var(--bg-canvas);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+::selection {
+  background: rgba(56, 189, 248, 0.28);
+  color: var(--text-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 1000;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand > div:last-child {
+  min-width: 0;
+}
+
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: var(--info-bg);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.brand-sub {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.topbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.edition-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+}
+
+.edition-pill[data-edition="pro"] {
+  border-color: rgba(34, 197, 94, 0.45);
+  background: var(--pass-bg);
+  color: #86efac;
+}
+
+.edition-pill[data-edition="lite"] {
+  border-color: rgba(56, 189, 248, 0.45);
+  background: var(--info-bg);
+  color: #7dd3fc;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 550;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: #4f5f80;
+}
+
+.btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-fg);
+  border-color: var(--accent);
+  font-weight: 650;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn-sm {
+  min-height: 30px;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.workspace {
+  width: 100%;
+  max-width: 1360px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 16px 20px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+.workspace > *,
+.audit-grid > *,
+.packer-grid > * {
+  min-width: 0;
+}
+
+.dropzone {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 18px;
+  background: var(--bg-panel);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.dropzone.is-dragover {
+  border-color: var(--accent);
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.dropzone-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.dropzone-info > div:last-child {
+  min-width: 0;
+}
+
+.dropzone-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.dropzone-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dropzone-desc {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.dropzone-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.tabs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+}
+
+.tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.tab-btn:hover {
+  background: var(--bg-panel);
+  color: var(--text-primary);
+}
+
+.tab-btn[aria-selected="true"] {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.tab-count {
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.lite-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  background: var(--warn-bg);
+  color: #fde68a;
+  font-size: 13px;
+}
+
+.summary-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.stat-box {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 11px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-label {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.stat-value {
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border: 1px solid transparent;
+  width: fit-content;
+}
+
+.status-pass {
+  background: var(--pass-bg);
+  color: #86efac;
+  border-color: rgba(34, 197, 94, 0.35);
+}
+
+.status-warn {
+  background: var(--warn-bg);
+  color: #fde68a;
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.status-fail {
+  background: var(--fail-bg);
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+.audit-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elevated);
+}
+
+.panel-title {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 650;
+}
+
+.panel-body {
+  padding: 14px;
+}
+
+.checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+}
+
+.filter-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-pills {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.filter-pill {
+  min-height: 28px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-panel);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.filter-pill[aria-pressed="true"] {
+  background: var(--info-bg);
+  border-color: rgba(56, 189, 248, 0.45);
+  color: #bae6fd;
+}
+
+.input,
+.select {
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 5px 9px;
+  font-family: inherit;
+  font-size: 13px;
+  min-height: 32px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+th {
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.issue-list {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+}
+
+.packer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 290px) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.canvas-stage {
+  min-height: 310px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  background-color: #10141d;
+  background-image:
+    linear-gradient(45deg, #171d29 25%, transparent 25%),
+    linear-gradient(-45deg, #171d29 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #171d29 75%),
+    linear-gradient(-45deg, transparent 75%, #171d29 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+.pixel-canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.anim-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+}
+
+.anim-stage {
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background-color: #10141d;
+  background-image:
+    linear-gradient(45deg, #171d29 25%, transparent 25%),
+    linear-gradient(-45deg, #171d29 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #171d29 75%),
+    linear-gradient(-45deg, transparent 75%, #171d29 75%);
+  background-size: 12px 12px;
+  background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+  flex-shrink: 0;
+}
+
+.code-preview {
+  margin: 0;
+  padding: 12px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.45;
+  color: #cbd5e1;
+  max-height: 220px;
+  overflow: auto;
+  white-space: pre;
+}
+
+.empty-state {
+  padding: 36px 20px;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.empty-state p {
+  margin: 6px 0 0;
+  max-width: 52ch;
+  margin-inline: auto;
+}
+
+.footer {
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-panel);
+  color: var(--text-muted);
+  font-size: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+dialog {
+  background: var(--bg-panel);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 0;
+  max-width: 480px;
+  width: calc(100vw - 32px);
+}
+
+dialog::backdrop {
+  background: rgba(5, 8, 14, 0.72);
+}
+
+.dialog-body {
+  padding: 18px 20px;
+}
+
+.dialog-body h2 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-elevated);
+}
+
+@media (max-width: 920px) {
+  .audit-grid,
+  .packer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar,
+  .workspace {
+    padding-inline: 12px;
+  }
+  .check-row {
+    flex-wrap: wrap;
+  }
+}
+
+@media (forced-colors: active) {
+  .panel,
+  .btn,
+  .status-pill,
+  .dropzone {
+    border: 1px solid ButtonText;
+  }
+}
+
+</style>
+</head>
+<body>
+  <a href="#main-workspace" class="skip-link visually-hidden">Skip to workspace</a>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="8" height="8" rx="1"></rect>
+            <rect x="13" y="3" width="8" height="8" rx="1"></rect>
+            <rect x="3" y="13" width="8" height="8" rx="1"></rect>
+            <path d="M13 17l2.5 2.5L21 14"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">SpriteForge &amp; AssetPack Preflight</h1>
+          <p class="brand-sub">100% Local HTML5 Canvas Sprite Sheet Packer &amp; Asset Pack Auditor — Zero Uploads</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="edition-badge" class="edition-pill" data-edition="pro">Pro Edition</span>
+        <button id="btn-export-audit" type="button" class="btn btn-sm" disabled>Export Audit JSON</button>
+        <button id="btn-clear" type="button" class="btn btn-sm" disabled>Clear Pack</button>
+      </div>
+    </header>
+
+    <main id="main-workspace" class="workspace" tabindex="-1">
+      <section aria-label="Import game assets">
+        <div id="dropzone" class="dropzone">
+          <div class="dropzone-info">
+            <div class="dropzone-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+            </div>
+            <div>
+              <p class="dropzone-title">Drop sprites, WAV SFX, JSON, or an asset-pack folder here</p>
+              <p class="dropzone-desc">Runs completely offline in your browser. Checks POT sizes, alpha frames, filenames, and packs sprite sheets.</p>
+            </div>
+          </div>
+
+          <div class="dropzone-controls">
+            <input id="file-input" type="file" multiple class="visually-hidden">
+            <input id="folder-input" type="file" webkitdirectory multiple class="visually-hidden">
+            <button id="btn-pick-files" type="button" class="btn">Select Files</button>
+            <button id="btn-pick-folder" type="button" class="btn">Select Folder</button>
+            <button id="btn-load-sample" type="button" class="btn btn-primary">Load Sample Pixel Pack</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="lite-banner" class="lite-banner" hidden>
+        <span id="lite-banner-text"></span>
+        <button id="btn-open-upgrade" type="button" class="btn btn-sm">See Pro Bundle Features</button>
+      </div>
+
+      <div class="tabs-bar">
+        <div class="tablist" role="tablist" aria-label="Tool workspace">
+          <button id="tab-audit" type="button" role="tab" class="tab-btn" aria-selected="true" aria-controls="panel-audit">
+            Asset Pack Audit <span id="badge-audit-count" class="tab-count">0</span>
+          </button>
+          <button id="tab-packer" type="button" role="tab" class="tab-btn" aria-selected="false" aria-controls="panel-packer" tabindex="-1">
+            Sprite Sheet Packer &amp; Animator <span id="badge-sprite-count" class="tab-count">0</span>
+          </button>
+        </div>
+
+        <div class="filter-toolbar">
+          <label class="checkbox-row">
+            <input id="chk-require-pot" type="checkbox">
+            Strict Power-of-Two (POT)
+          </label>
+        </div>
+      </div>
+
+      <div id="live-announcer" class="visually-hidden" aria-live="polite"></div>
+
+      <!-- TAB 1: ASSET PACK AUDIT -->
+      <section id="panel-audit" role="tabpanel" aria-labelledby="tab-audit">
+        <div class="summary-strip" aria-label="Audit metrics">
+          <div class="stat-box">
+            <span class="stat-label">Verdict</span>
+            <div id="stat-verdict" class="status-pill status-pass">READY</div>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Preflight Score</span>
+            <span id="stat-score" class="stat-value">—</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Files Audited</span>
+            <span id="stat-files" class="stat-value">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Errors (Fail)</span>
+            <span id="stat-fails" class="stat-value">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Warnings</span>
+            <span id="stat-warns" class="stat-value">0</span>
+          </div>
+        </div>
+
+        <div class="audit-grid" style="margin-top: 14px;">
+          <aside class="panel" aria-label="Release hygiene checklist">
+            <div class="panel-header">
+              <h2 class="panel-title">Pack Release Checklist</h2>
+            </div>
+            <div class="panel-body">
+              <ul id="checklist-items" class="checklist">
+                <li class="check-row"><span>LICENSE / LICENSE.txt</span><span class="status-pill status-warn" id="chk-license">Pending</span></li>
+                <li class="check-row"><span>README.md / README.txt</span><span class="status-pill status-warn" id="chk-readme">Pending</span></li>
+                <li class="check-row"><span>CREDITS.txt</span><span class="status-pill status-warn" id="chk-credits">Pending</span></li>
+                <li class="check-row"><span>Consistent Frame Size</span><span class="status-pill status-warn" id="chk-consistency">Pending</span></li>
+              </ul>
+
+              <div id="pack-findings-box" style="margin-top: 14px;" hidden>
+                <h3 style="margin: 0 0 8px; font-size: 12.5px; color: var(--text-secondary);">Pack-Level Findings</h3>
+                <ul id="pack-findings-list" class="issue-list"></ul>
+              </div>
+            </div>
+          </aside>
+
+          <section class="panel" aria-label="Per-file audit findings">
+            <div class="panel-header">
+              <h2 class="panel-title">File Inspection</h2>
+              <div class="filter-toolbar">
+                <div class="filter-pills" role="group" aria-label="Filter by severity">
+                  <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">All</button>
+                  <button type="button" class="filter-pill" data-filter="fail" aria-pressed="false">Fail</button>
+                  <button type="button" class="filter-pill" data-filter="warn" aria-pressed="false">Warn</button>
+                  <button type="button" class="filter-pill" data-filter="pass" aria-pressed="false">Pass</button>
+                </div>
+                <search>
+                  <label for="audit-search" class="visually-hidden">Search files</label>
+                  <input id="audit-search" type="search" class="input" placeholder="Filter filename...">
+                </search>
+              </div>
+            </div>
+
+            <div id="audit-empty" class="empty-state">
+              <strong>No files loaded yet.</strong>
+              <p>Drop your sprite frames, audio WAVs, or pack folder above — or click <strong>Load Sample Pixel Pack</strong> to run an instant audit with built-in pixel sprites.</p>
+            </div>
+
+            <div id="audit-table-wrap" class="table-wrap" hidden>
+              <table>
+                <caption class="visually-hidden">Per-file asset pack audit results</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Status</th>
+                    <th scope="col">File</th>
+                    <th scope="col">Dims</th>
+                    <th scope="col">Size</th>
+                    <th scope="col">Diagnostics</th>
+                  </tr>
+                </thead>
+                <tbody id="audit-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- TAB 2: SPRITE SHEET PACKER & ANIMATOR -->
+      <section id="panel-packer" role="tabpanel" aria-labelledby="tab-packer" hidden>
+        <div class="packer-grid">
+          <aside class="panel" aria-label="Packer configuration">
+            <div class="panel-header">
+              <h2 class="panel-title">Sheet &amp; Export Settings</h2>
+            </div>
+            <div class="panel-body form-stack">
+              <div class="field-row">
+                <div class="field">
+                  <label for="opt-columns">Columns</label>
+                  <input id="opt-columns" type="number" class="input" min="1" max="64" value="4">
+                </div>
+                <div class="field">
+                  <label for="opt-padding">Padding (px)</label>
+                  <input id="opt-padding" type="number" class="input" min="0" max="64" value="2">
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="opt-margin">Margin (px)</label>
+                  <input id="opt-margin" type="number" class="input" min="0" max="64" value="2">
+                </div>
+                <div class="field">
+                  <label for="opt-zoom">Preview Zoom</label>
+                  <select id="opt-zoom" class="select">
+                    <option value="1">1x</option>
+                    <option value="2" selected>2x</option>
+                    <option value="4">4x</option>
+                  </select>
+                </div>
+              </div>
+
+              <label class="checkbox-row">
+                <input id="opt-snap-pot" type="checkbox">
+                Snap Sheet to Power-of-Two (POT)
+              </label>
+
+              <label class="checkbox-row">
+                <input id="opt-show-grid" type="checkbox" checked>
+                Show Slice Grid Overlay
+              </label>
+
+              <label class="checkbox-row">
+                <input id="opt-skip-empty" type="checkbox" checked>
+                Skip 100% Empty Transparent Frames
+              </label>
+
+              <hr style="border: 0; border-top: 1px solid var(--border); width: 100%; margin: 2px 0;">
+
+              <div class="anim-box">
+                <div class="anim-stage">
+                  <canvas id="anim-canvas" width="48" height="48" class="pixel-canvas" style="border: none;"></canvas>
+                </div>
+                <div style="flex: 1; min-width: 0;">
+                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px;">
+                    <span id="anim-frame-label" class="mono" style="color: var(--text-secondary);">Frame 0/0</span>
+                    <button id="btn-anim-toggle" type="button" class="btn btn-sm">Pause</button>
+                  </div>
+                  <div class="field">
+                    <label for="opt-fps">Preview FPS: <span id="fps-readout">8</span></label>
+                    <input id="opt-fps" type="range" min="1" max="24" value="8">
+                  </div>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="opt-anim-name">Animation / Sheet Name</label>
+                <input id="opt-anim-name" type="text" class="input" value="hero_sprites">
+              </div>
+
+              <div class="field">
+                <label for="opt-export-format">Metadata Format</label>
+                <select id="opt-export-format" class="select">
+                  <option value="json">Generic JSON Atlas (Phaser / Pixi)</option>
+                  <option value="godot_tres">Godot 4 SpriteFrames (.tres)</option>
+                  <option value="unity_meta">Unity SpriteSheet Meta (.json) [Pro]</option>
+                  <option value="css">CSS Pixel Sprites (.css) [Pro]</option>
+                  <option value="itch_manifest">Itch Asset Pack Manifest (.json) [Pro]</option>
+                </select>
+              </div>
+
+              <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 4px;">
+                <button id="btn-download-png" type="button" class="btn btn-primary" disabled>Download Packed Sheet PNG</button>
+                <div class="field-row">
+                  <button id="btn-copy-meta" type="button" class="btn btn-sm" disabled>Copy Metadata</button>
+                  <button id="btn-download-meta" type="button" class="btn btn-sm" disabled>Download Metadata</button>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <section class="panel" aria-label="Packed sprite sheet canvas">
+              <div class="panel-header">
+                <h2 class="panel-title">Packed Sprite Sheet</h2>
+                <span id="sheet-metrics" class="mono" style="color: var(--text-secondary);">No sprite frames loaded</span>
+              </div>
+              <div class="canvas-stage">
+                <canvas id="sheet-canvas" width="256" height="128" class="pixel-canvas" hidden></canvas>
+                <div id="packer-empty" class="empty-state">
+                  <strong>No sprite PNG frames loaded.</strong>
+                  <p>Drop individual sprite PNGs or click <strong>Load Sample Pixel Pack</strong> to pack &amp; animate frames immediately.</p>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel" aria-label="Generated engine metadata">
+              <div class="panel-header">
+                <h2 class="panel-title">Generated Engine Metadata Preview</h2>
+                <span id="meta-format-label" class="mono" style="color: var(--text-secondary);">json</span>
+              </div>
+              <div class="panel-body">
+                <pre id="meta-preview" class="code-preview" role="region" aria-label="Generated sprite sheet metadata" tabindex="0">// Load sprite frames to preview Godot .tres, JSON, Unity, or CSS metadata.</pre>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>SpriteForge &amp; AssetPack Preflight v1.0.0 — 100% Offline Client-Side Tooling</span>
+      <span>No files ever leave your browser.</span>
+    </footer>
+  </div>
+
+  <dialog id="upgrade-dialog" closedby="any" aria-labelledby="upgrade-title">
+    <div class="dialog-body">
+      <h2 id="upgrade-title">Unlock Full Offline Pro Bundle</h2>
+      <p style="margin: 0 0 10px; color: var(--text-secondary);">
+        You are testing the browser-playable <strong>Lite Demo</strong> (up to 12 audit files, 16 sprite frames / 4x4 grid, JSON &amp; Godot <code>.tres</code>).
+      </p>
+      <ul style="margin: 0; padding-left: 18px; color: var(--text-secondary); display: flex; flex-direction: column; gap: 4px;">
+        <li>Unlimited batch file &amp; folder auditing offline</li>
+        <li>Unlimited sprite sheet dimensions &amp; column counts</li>
+        <li>Unity Meta, CSS Sprites, and Itch.io Manifest exporters</li>
+        <li>Zero-dependency Node.js CLI batch auditor for CI/release folders</li>
+        <li>CC0 / CC-BY 4.0 / CREDITS / README asset-pack release templates</li>
+      </ul>
+    </div>
+    <div class="dialog-actions">
+      <form method="dialog">
+        <button type="submit" class="btn btn-primary">Got It</button>
+      </form>
+    </div>
+  </dialog>
+
+  <script>
+(() => {
+'use strict';
+/**
+ * SpriteForge & AssetPack Preflight — Core Engine (Zero Dependencies)
+ * Works natively in modern browsers (ES Module) and Node.js 18+.
+ */
+
+const EDITION_LIMITS = {
+  lite: {
+    edition: "lite",
+    maxAuditFiles: 12,
+    maxPackFrames: 16,
+    maxColumns: 4,
+    allowedFormats: ["json", "godot_tres"],
+    allowBatchCli: false,
+    allowReleaseTemplates: false,
+  },
+  pro: {
+    edition: "pro",
+    maxAuditFiles: Infinity,
+    maxPackFrames: Infinity,
+    maxColumns: 64,
+    allowedFormats: ["json", "godot_tres", "unity_meta", "css", "itch_manifest"],
+    allowBatchCli: true,
+    allowReleaseTemplates: true,
+  },
+};
+
+const JUNK_FILENAMES = new Set([
+  ".ds_store",
+  "thumbs.db",
+  "desktop.ini",
+  ".spotlight-v100",
+  ".trashes",
+  "__macosx",
+]);
+
+const WINDOWS_RESERVED_NAMES = new Set([
+  "con",
+  "prn",
+  "aux",
+  "nul",
+  "com1",
+  "com2",
+  "com3",
+  "com4",
+  "com5",
+  "com6",
+  "com7",
+  "com8",
+  "com9",
+  "lpt1",
+  "lpt2",
+  "lpt3",
+  "lpt4",
+  "lpt5",
+  "lpt6",
+  "lpt7",
+  "lpt8",
+  "lpt9",
+]);
+
+function getEditionLimits(edition = "lite") {
+  return edition === "pro" ? EDITION_LIMITS.pro : EDITION_LIMITS.lite;
+}
+
+function evaluateGate(edition, action, value = 0) {
+  const limits = getEditionLimits(edition);
+  if (action === "audit_files") {
+    const allowed = value <= limits.maxAuditFiles;
+    return {
+      allowed,
+      limit: limits.maxAuditFiles,
+      reason: allowed
+        ? null
+        : `Lite edition audits up to ${limits.maxAuditFiles} files per batch (received ${value}). Upgrade to Pro for unlimited batch audits.`,
+    };
+  }
+  if (action === "pack_frames") {
+    const allowed = value <= limits.maxPackFrames;
+    return {
+      allowed,
+      limit: limits.maxPackFrames,
+      reason: allowed
+        ? null
+        : `Lite edition packs up to ${limits.maxPackFrames} frames (4x4 grid). Upgrade to Pro for unlimited sprite sheets.`,
+    };
+  }
+  if (action === "export_format") {
+    const allowed = limits.allowedFormats.includes(value);
+    return {
+      allowed,
+      allowedFormats: limits.allowedFormats,
+      reason: allowed
+        ? null
+        : `Export format "${value}" is included in Pro. Lite supports JSON and Godot .tres.`,
+    };
+  }
+  return { allowed: true, reason: null };
+}
+
+function isPowerOfTwo(n) {
+  return Number.isInteger(n) && n > 0 && (n & (n - 1)) === 0;
+}
+
+function nextPowerOfTwo(n) {
+  if (!Number.isFinite(n) || n <= 1) return 1;
+  let v = Math.ceil(n) - 1;
+  v |= v >> 1;
+  v |= v >> 2;
+  v |= v >> 4;
+  v |= v >> 8;
+  v |= v >> 16;
+  return v + 1;
+}
+
+function checkFilenameHygiene(filepath) {
+  const normalized = String(filepath || "").replace(/\\/g, "/");
+  const segments = normalized.split("/").filter(Boolean);
+  const basename = segments[segments.length - 1] || "";
+  const lower = basename.toLowerCase();
+  const issues = [];
+
+  if (!basename) {
+    issues.push({
+      severity: "fail",
+      code: "EMPTY_NAME",
+      message: "File path has an empty filename.",
+    });
+    return issues;
+  }
+
+  if (JUNK_FILENAMES.has(lower) || segments.some((s) => s.toLowerCase() === "__macosx")) {
+    issues.push({
+      severity: "fail",
+      code: "OS_JUNK_FILE",
+      message: `OS metadata junk file "${basename}" should be stripped before distribution.`,
+    });
+  }
+
+  if (/\s/.test(basename)) {
+    issues.push({
+      severity: "warn",
+      code: "FILENAME_SPACES",
+      message: `Filename "${basename}" contains spaces; use snake_case or kebab-case for Godot/Unity/web safety.`,
+    });
+  }
+
+  if (/[^\x20-\x7E]/.test(normalized)) {
+    issues.push({
+      severity: "fail",
+      code: "NON_ASCII_PATH",
+      message: `Path "${normalized}" contains non-ASCII characters that can break zip tools or cross-platform importers.`,
+    });
+  }
+
+  if (/[()[\]{}#%&+?*]/.test(basename)) {
+    issues.push({
+      severity: "warn",
+      code: "SPECIAL_CHARS",
+      message: `Filename "${basename}" contains special characters (parentheses/brackets/symbols).`,
+    });
+  }
+
+  const stem = basename.includes(".") ? basename.slice(0, basename.lastIndexOf(".")) : basename;
+  if (WINDOWS_RESERVED_NAMES.has(stem.toLowerCase())) {
+    issues.push({
+      severity: "fail",
+      code: "RESERVED_OS_NAME",
+      message: `Filename "${basename}" uses a Windows reserved device name.`,
+    });
+  }
+
+  if (/[. ]$/.test(basename)) {
+    issues.push({
+      severity: "fail",
+      code: "TRAILING_DOT_OR_SPACE",
+      message: `Filename "${basename}" ends with a dot or space.`,
+    });
+  }
+
+  return issues;
+}
+
+function checkTextureDimensions(width, height, options = {}) {
+  const { requirePot = false, maxTextureSize = 2048, hardMaxTextureSize = 4096 } = options;
+  const issues = [];
+
+  if (!Number.isInteger(width) || !Number.isInteger(height) || width <= 0 || height <= 0) {
+    issues.push({
+      severity: "fail",
+      code: "INVALID_DIMENSIONS",
+      message: `Invalid image dimensions (${width}x${height}).`,
+    });
+    return issues;
+  }
+
+  if (width > hardMaxTextureSize || height > hardMaxTextureSize) {
+    issues.push({
+      severity: "fail",
+      code: "TEXTURE_OVERSIZED_HARD",
+      message: `Texture ${width}x${height} exceeds ${hardMaxTextureSize}px GPU/mobile safe limit.`,
+    });
+  } else if (width > maxTextureSize || height > maxTextureSize) {
+    issues.push({
+      severity: "warn",
+      code: "TEXTURE_OVERSIZED_SOFT",
+      message: `Texture ${width}x${height} exceeds ${maxTextureSize}px recommended web/mobile limit.`,
+    });
+  }
+
+  const potW = isPowerOfTwo(width);
+  const potH = isPowerOfTwo(height);
+  if (!potW || !potH) {
+    issues.push({
+      severity: requirePot ? "fail" : "warn",
+      code: "NON_POT_DIMENSIONS",
+      message: `Dimensions ${width}x${height} are not Power-of-Two (nearest POT: ${nextPowerOfTwo(width)}x${nextPowerOfTwo(height)}).`,
+    });
+  }
+
+  return issues;
+}
+
+function analyzeAlphaCoverage(rgbaBytes, width, height) {
+  if (!rgbaBytes || width <= 0 || height <= 0) {
+    return { totalPixels: 0, opaquePixels: 0, nonZeroAlphaPixels: 0, coverageRatio: 0, isEmpty: true };
+  }
+  const totalPixels = width * height;
+  let opaquePixels = 0;
+  let nonZeroAlphaPixels = 0;
+  const len = Math.min(rgbaBytes.length, totalPixels * 4);
+  for (let i = 3; i < len; i += 4) {
+    const a = rgbaBytes[i];
+    if (a > 0) {
+      nonZeroAlphaPixels += 1;
+      if (a >= 250) {
+        opaquePixels += 1;
+      }
+    }
+  }
+  const coverageRatio = totalPixels > 0 ? nonZeroAlphaPixels / totalPixels : 0;
+  return {
+    totalPixels,
+    opaquePixels,
+    nonZeroAlphaPixels,
+    coverageRatio: Number(coverageRatio.toFixed(4)),
+    isEmpty: nonZeroAlphaPixels === 0,
+  };
+}
+
+function detectFrameSizeConsistency(imageFiles) {
+  const imgs = (imageFiles || []).filter(
+    (f) => Number.isInteger(f.width) && Number.isInteger(f.height) && f.width > 0 && f.height > 0
+  );
+  if (imgs.length <= 1) {
+    return { consistent: true, dominantSize: imgs[0] ? `${imgs[0].width}x${imgs[0].height}` : null, mismatchedFiles: [] };
+  }
+
+  const counts = new Map();
+  for (const img of imgs) {
+    const key = `${img.width}x${img.height}`;
+    counts.set(key, (counts.get(key) || 0) + 1);
+  }
+
+  let dominantSize = null;
+  let maxCount = -1;
+  for (const [key, count] of counts.entries()) {
+    if (count > maxCount) {
+      maxCount = count;
+      dominantSize = key;
+    }
+  }
+
+  const mismatchedFiles = imgs
+    .filter((img) => `${img.width}x${img.height}` !== dominantSize)
+    .map((img) => ({ name: img.name, size: `${img.width}x${img.height}` }));
+
+  return {
+    consistent: mismatchedFiles.length === 0,
+    dominantSize,
+    mismatchedFiles,
+  };
+}
+
+/**
+ * Audit a collection of asset pack files.
+ * Each file descriptor: { path, name, size, ext, width?, height?, isEmptyAlpha?, hasAudioHeaderValid? }
+ */
+function auditAssetPack(files, options = {}) {
+  const { edition = "lite", requirePot = false, maxTextureSize = 2048 } = options;
+  const list = Array.isArray(files) ? files : [];
+  const gate = evaluateGate(edition, "audit_files", list.length);
+  const limits = getEditionLimits(edition);
+  const auditedList = gate.allowed ? list : list.slice(0, limits.maxAuditFiles);
+
+  const findings = [];
+  const fileResults = [];
+  const imageFiles = [];
+
+  let hasLicense = false;
+  let hasReadme = false;
+  let hasCredits = false;
+
+  for (const file of auditedList) {
+    const relPath = file.path || file.name || "";
+    const basename = (relPath.split("/").pop() || "").toLowerCase();
+    const ext = (file.ext || (basename.includes(".") ? "." + basename.split(".").pop() : "")).toLowerCase();
+
+    if (/^(license|copying)(\.(txt|md))?$/.test(basename)) hasLicense = true;
+    if (/^readme(\.(txt|md))?$/.test(basename)) hasReadme = true;
+    if (/^(credits|authors|attribution)(\.(txt|md))?$/.test(basename)) hasCredits = true;
+
+    const itemIssues = [];
+
+    if (file.size === 0) {
+      itemIssues.push({
+        severity: "fail",
+        code: "ZERO_BYTE_FILE",
+        message: `File "${relPath}" is 0 bytes (empty/corrupt).`,
+      });
+    }
+
+    itemIssues.push(...checkFilenameHygiene(relPath));
+
+    if ([".png", ".webp", ".jpg", ".jpeg", ".bmp", ".gif"].includes(ext)) {
+      if (Number.isInteger(file.width) && Number.isInteger(file.height)) {
+        imageFiles.push({ name: relPath, width: file.width, height: file.height });
+        itemIssues.push(...checkTextureDimensions(file.width, file.height, { requirePot, maxTextureSize }));
+      }
+      if (file.isEmptyAlpha === true) {
+        itemIssues.push({
+          severity: "fail",
+          code: "EMPTY_TRANSPARENT_FRAME",
+          message: `Sprite "${relPath}" has 0 visible pixels (100% transparent frame).`,
+        });
+      }
+    }
+
+    if (ext === ".wav" && file.hasAudioHeaderValid === false) {
+      itemIssues.push({
+        severity: "fail",
+        code: "INVALID_WAV_HEADER",
+        message: `Audio "${relPath}" failed RIFF/WAVE header check.`,
+      });
+    }
+
+    for (const issue of itemIssues) {
+      findings.push({ file: relPath, ...issue });
+    }
+
+    const worstSeverity = itemIssues.some((i) => i.severity === "fail")
+      ? "fail"
+      : itemIssues.some((i) => i.severity === "warn")
+      ? "warn"
+      : "pass";
+
+    fileResults.push({
+      path: relPath,
+      ext,
+      size: file.size ?? 0,
+      width: file.width ?? null,
+      height: file.height ?? null,
+      status: worstSeverity,
+      issues: itemIssues,
+    });
+  }
+
+  // Pack-level checks
+  const packChecks = [];
+  if (!hasLicense) {
+    packChecks.push({
+      file: "<pack-root>",
+      severity: "fail",
+      code: "MISSING_LICENSE",
+      message: "Missing LICENSE / LICENSE.txt (buyers need explicit commercial/attribution rights).",
+    });
+  }
+  if (!hasReadme) {
+    packChecks.push({
+      file: "<pack-root>",
+      severity: "warn",
+      code: "MISSING_README",
+      message: "Missing README.md / README.txt (document frame sizes, FPS, and engine import notes).",
+    });
+  }
+  if (!hasCredits) {
+    packChecks.push({
+      file: "<pack-root>",
+      severity: "warn",
+      code: "MISSING_CREDITS",
+      message: "Missing CREDITS.txt (recommended for Itch.io asset packs).",
+    });
+  }
+
+  const consistency = detectFrameSizeConsistency(imageFiles);
+  if (!consistency.consistent) {
+    for (const mismatch of consistency.mismatchedFiles) {
+      packChecks.push({
+        file: mismatch.name,
+        severity: "warn",
+        code: "INCONSISTENT_FRAME_SIZE",
+        message: `Frame size ${mismatch.size} differs from pack dominant size ${consistency.dominantSize}.`,
+      });
+    }
+  }
+
+  const allFindings = [...packChecks, ...findings];
+  const failCount = allFindings.filter((f) => f.severity === "fail").length;
+  const warnCount = allFindings.filter((f) => f.severity === "warn").length;
+
+  let score = 100 - failCount * 18 - warnCount * 6;
+  if (score < 0) score = 0;
+
+  const verdict = failCount > 0 ? "FAIL" : warnCount > 0 ? "WARN" : "PASS";
+
+  return {
+    edition,
+    truncated: !gate.allowed,
+    truncationReason: gate.reason,
+    totalFilesReceived: list.length,
+    totalFilesAudited: auditedList.length,
+    imageCount: imageFiles.length,
+    hasLicense,
+    hasReadme,
+    hasCredits,
+    frameConsistency: consistency,
+    summary: {
+      verdict,
+      score,
+      failCount,
+      warnCount,
+      passCount: fileResults.filter((f) => f.status === "pass").length,
+    },
+    fileResults,
+    findings: allFindings,
+  };
+}
+
+/**
+ * Compute deterministic grid/strip sprite sheet packing coordinates.
+ */
+function computeSpriteSheetLayout(frames, options = {}) {
+  const {
+    columns = 4,
+    padding = 2,
+    margin = 2,
+    snapPot = false,
+    edition = "lite",
+  } = options;
+
+  const inputFrames = Array.isArray(frames) ? frames : [];
+  const gate = evaluateGate(edition, "pack_frames", inputFrames.length);
+  const limits = getEditionLimits(edition);
+  const activeFrames = gate.allowed ? inputFrames : inputFrames.slice(0, limits.maxPackFrames);
+
+  if (activeFrames.length === 0) {
+    return {
+      edition,
+      truncated: false,
+      truncationReason: null,
+      sheetWidth: 0,
+      sheetHeight: 0,
+      columns: 0,
+      rows: 0,
+      cellWidth: 0,
+      cellHeight: 0,
+      fillEfficiency: 0,
+      uniformSize: true,
+      placements: [],
+    };
+  }
+
+  const clampedCols = Math.max(1, Math.min(Math.floor(columns) || 1, activeFrames.length, limits.maxColumns));
+  const safePad = Math.max(0, Math.floor(padding) || 0);
+  const safeMargin = Math.max(0, Math.floor(margin) || 0);
+
+  let maxW = 0;
+  let maxH = 0;
+  let firstSize = `${activeFrames[0].width}x${activeFrames[0].height}`;
+  let uniformSize = true;
+
+  for (const frame of activeFrames) {
+    if (frame.width > maxW) maxW = frame.width;
+    if (frame.height > maxH) maxH = frame.height;
+    if (`${frame.width}x${frame.height}` !== firstSize) uniformSize = false;
+  }
+
+  const rows = Math.ceil(activeFrames.length / clampedCols);
+  const placements = [];
+  let spritePixelArea = 0;
+
+  for (let i = 0; i < activeFrames.length; i += 1) {
+    const frame = activeFrames[i];
+    const col = i % clampedCols;
+    const row = Math.floor(i / clampedCols);
+    const cellX = safeMargin + col * (maxW + safePad);
+    const cellY = safeMargin + row * (maxH + safePad);
+    // Center smaller frames cleanly inside uniform cell
+    const offsetX = Math.floor((maxW - frame.width) / 2);
+    const offsetY = Math.floor((maxH - frame.height) / 2);
+
+    placements.push({
+      index: i,
+      name: frame.name || `frame_${i}`,
+      col,
+      row,
+      x: cellX + offsetX,
+      y: cellY + offsetY,
+      cellX,
+      cellY,
+      w: frame.width,
+      h: frame.height,
+      cellW: maxW,
+      cellH: maxH,
+    });
+    spritePixelArea += frame.width * frame.height;
+  }
+
+  const rawWidth = safeMargin * 2 + clampedCols * maxW + Math.max(0, clampedCols - 1) * safePad;
+  const rawHeight = safeMargin * 2 + rows * maxH + Math.max(0, rows - 1) * safePad;
+
+  const sheetWidth = snapPot ? nextPowerOfTwo(rawWidth) : rawWidth;
+  const sheetHeight = snapPot ? nextPowerOfTwo(rawHeight) : rawHeight;
+  const sheetArea = sheetWidth * sheetHeight;
+  const fillEfficiency = sheetArea > 0 ? Number(((spritePixelArea / sheetArea) * 100).toFixed(1)) : 0;
+
+  return {
+    edition,
+    truncated: !gate.allowed,
+    truncationReason: gate.reason,
+    sheetWidth,
+    sheetHeight,
+    rawWidth,
+    rawHeight,
+    columns: clampedCols,
+    rows,
+    cellWidth: maxW,
+    cellHeight: maxH,
+    padding: safePad,
+    margin: safeMargin,
+    snapPot: Boolean(snapPot),
+    uniformSize,
+    fillEfficiency,
+    placements,
+  };
+}
+
+function sanitizeIdentifier(name) {
+  return String(name || "sprite")
+    .replace(/\.[^/.]+$/, "")
+    .replace(/[^a-zA-Z0-9_-]+/g, "_")
+    .replace(/^_+|_+$/g, "") || "sprite";
+}
+
+/**
+ * Generate engine-ready atlas metadata from a computed layout.
+ */
+function generateExportManifest(layout, options = {}) {
+  const {
+    format = "json",
+    sheetFilename = "spritesheet.png",
+    animationName = "default",
+    fps = 8,
+    edition = "pro",
+  } = options;
+
+  const gate = evaluateGate(edition, "export_format", format);
+  if (!gate.allowed) {
+    throw new Error(gate.reason);
+  }
+
+  const safeFps = Math.max(1, Math.min(60, Number(fps) || 8));
+
+  if (format === "json") {
+    const framesObj = {};
+    for (const p of layout.placements) {
+      framesObj[p.name] = {
+        frame: { x: p.x, y: p.y, w: p.w, h: p.h },
+        rotated: false,
+        trimmed: false,
+        spriteSourceSize: { x: 0, y: 0, w: p.w, h: p.h },
+        sourceSize: { w: p.w, h: p.h },
+      };
+    }
+    return JSON.stringify(
+      {
+        frames: framesObj,
+        meta: {
+          app: "SpriteForge & AssetPack Preflight",
+          version: "1.0.0",
+          image: sheetFilename,
+          format: "RGBA8888",
+          size: { w: layout.sheetWidth, h: layout.sheetHeight },
+          grid: { columns: layout.columns, rows: layout.rows, cellW: layout.cellWidth, cellH: layout.cellHeight, padding: layout.padding },
+          scale: "1",
+        },
+      },
+      null,
+      2
+    );
+  }
+
+  if (format === "godot_tres") {
+    const subResources = layout.placements
+      .map(
+        (p, idx) =>
+          `[sub_resource type="AtlasTexture" id="AtlasTexture_${idx + 1}"]\n` +
+          `atlas = ExtResource("1_sheet")\n` +
+          `region = Rect2(${p.x}, ${p.y}, ${p.w}, ${p.h})`
+      )
+      .join("\n\n");
+
+    const frameEntries = layout.placements
+      .map(
+        (_, idx) =>
+          `{\n"duration": 1.0,\n"texture": SubResource("AtlasTexture_${idx + 1}")\n}`
+      )
+      .join(", ");
+
+    const loadSteps = layout.placements.length + 2;
+    return (
+      `[gd_resource type="SpriteFrames" load_steps=${loadSteps} format=3]\n\n` +
+      `[ext_resource type="Texture2D" path="res://assets/${sheetFilename}" id="1_sheet"]\n\n` +
+      `${subResources}\n\n` +
+      `[resource]\n` +
+      `animations = [{\n` +
+      `"frames": [${frameEntries}],\n` +
+      `"loop": true,\n` +
+      `"name": &"${sanitizeIdentifier(animationName)}",\n` +
+      `"speed": ${safeFps}.0\n` +
+      `}]\n`
+    );
+  }
+
+  if (format === "css") {
+    const base =
+      `.sprite {\n` +
+      `  display: inline-block;\n` +
+      `  background-image: url("${sheetFilename}");\n` +
+      `  background-repeat: no-repeat;\n` +
+      `  image-rendering: pixelated;\n` +
+      `}\n`;
+    const rules = layout.placements
+      .map(
+        (p) =>
+          `.sprite-${sanitizeIdentifier(p.name)} {\n` +
+          `  width: ${p.w}px;\n` +
+          `  height: ${p.h}px;\n` +
+          `  background-position: -${p.x}px -${p.y}px;\n` +
+          `}`
+      )
+      .join("\n");
+    return `${base}\n${rules}\n`;
+  }
+
+  if (format === "unity_meta") {
+    const sprites = layout.placements.map((p, idx) => ({
+      name: sanitizeIdentifier(p.name),
+      alignment: 0,
+      pivot: { x: 0.5, y: 0.5 },
+      rect: {
+        x: p.x,
+        // Unity sprite rect y=0 starts at bottom-left
+        y: Math.max(0, layout.sheetHeight - p.y - p.h),
+        width: p.w,
+        height: p.h,
+      },
+      spriteID: `sprite-${idx + 1}`,
+    }));
+    return JSON.stringify(
+      {
+        textureImporter: {
+          spriteMode: 2,
+          filterMode: 0,
+          textureCompression: 0,
+          spriteSheet: {
+            sprites,
+          },
+        },
+      },
+      null,
+      2
+    );
+  }
+
+  if (format === "itch_manifest") {
+    return JSON.stringify(
+      {
+        schema: "itch-asset-pack-manifest/v1",
+        sheet: sheetFilename,
+        dimensions: { width: layout.sheetWidth, height: layout.sheetHeight },
+        frameCount: layout.placements.length,
+        cellSize: { width: layout.cellWidth, height: layout.cellHeight },
+        recommendedFps: safeFps,
+        frames: layout.placements.map((p) => ({
+          name: p.name,
+          x: p.x,
+          y: p.y,
+          w: p.w,
+          h: p.h,
+        })),
+      },
+      null,
+      2
+    );
+  }
+
+  throw new Error(`Unsupported export format: ${format}`);
+}
+
+const metaEdition = document.querySelector('meta[name="assetpreflight-edition"]')?.content;
+const urlParams = new URLSearchParams(window.location.search);
+const EDITION = (urlParams.get("edition") || metaEdition || "pro").toLowerCase() === "lite" ? "lite" : "pro";
+
+const state = {
+  files: [], // { path, name, size, ext, width, height, isEmptyAlpha, hasAudioHeaderValid, imgElement }
+  auditReport: null,
+  layout: null,
+  filterSeverity: "all",
+  searchQuery: "",
+  animPlaying: true,
+  animIndex: 0,
+  animTimer: null,
+};
+
+// DOM Elements
+const editionBadge = document.getElementById("edition-badge");
+const dropzone = document.getElementById("dropzone");
+const fileInput = document.getElementById("file-input");
+const folderInput = document.getElementById("folder-input");
+const btnPickFiles = document.getElementById("btn-pick-files");
+const btnPickFolder = document.getElementById("btn-pick-folder");
+const btnLoadSample = document.getElementById("btn-load-sample");
+const btnClear = document.getElementById("btn-clear");
+const btnExportAudit = document.getElementById("btn-export-audit");
+const liteBanner = document.getElementById("lite-banner");
+const liteBannerText = document.getElementById("lite-banner-text");
+const btnOpenUpgrade = document.getElementById("btn-open-upgrade");
+const upgradeDialog = document.getElementById("upgrade-dialog");
+const liveAnnouncer = document.getElementById("live-announcer");
+
+const tabAudit = document.getElementById("tab-audit");
+const tabPacker = document.getElementById("tab-packer");
+const panelAudit = document.getElementById("panel-audit");
+const panelPacker = document.getElementById("panel-packer");
+const badgeAuditCount = document.getElementById("badge-audit-count");
+const badgeSpriteCount = document.getElementById("badge-sprite-count");
+
+const chkRequirePot = document.getElementById("chk-require-pot");
+const statVerdict = document.getElementById("stat-verdict");
+const statScore = document.getElementById("stat-score");
+const statFiles = document.getElementById("stat-files");
+const statFails = document.getElementById("stat-fails");
+const statWarns = document.getElementById("stat-warns");
+
+const chkLicense = document.getElementById("chk-license");
+const chkReadme = document.getElementById("chk-readme");
+const chkCredits = document.getElementById("chk-credits");
+const chkConsistency = document.getElementById("chk-consistency");
+const packFindingsBox = document.getElementById("pack-findings-box");
+const packFindingsList = document.getElementById("pack-findings-list");
+
+const auditSearch = document.getElementById("audit-search");
+const auditEmpty = document.getElementById("audit-empty");
+const auditTableWrap = document.getElementById("audit-table-wrap");
+const auditTbody = document.getElementById("audit-tbody");
+
+// Packer controls
+const optColumns = document.getElementById("opt-columns");
+const optPadding = document.getElementById("opt-padding");
+const optMargin = document.getElementById("opt-margin");
+const optZoom = document.getElementById("opt-zoom");
+const optSnapPot = document.getElementById("opt-snap-pot");
+const optShowGrid = document.getElementById("opt-show-grid");
+const optSkipEmpty = document.getElementById("opt-skip-empty");
+const optFps = document.getElementById("opt-fps");
+const fpsReadout = document.getElementById("fps-readout");
+const optAnimName = document.getElementById("opt-anim-name");
+const optExportFormat = document.getElementById("opt-export-format");
+const btnDownloadPng = document.getElementById("btn-download-png");
+const btnCopyMeta = document.getElementById("btn-copy-meta");
+const btnDownloadMeta = document.getElementById("btn-download-meta");
+const btnAnimToggle = document.getElementById("btn-anim-toggle");
+const animFrameLabel = document.getElementById("anim-frame-label");
+const sheetMetrics = document.getElementById("sheet-metrics");
+const sheetCanvas = document.getElementById("sheet-canvas");
+const packerEmpty = document.getElementById("packer-empty");
+const animCanvas = document.getElementById("anim-canvas");
+const metaPreview = document.getElementById("meta-preview");
+const metaFormatLabel = document.getElementById("meta-format-label");
+
+function initEditionUi() {
+  editionBadge.dataset.edition = EDITION;
+  editionBadge.textContent = EDITION === "lite" ? "Lite Demo (Itch Web)" : "Pro Offline Bundle";
+  if (EDITION === "lite") {
+    optColumns.max = "4";
+    for (const option of optExportFormat.options) {
+      if (!["json", "godot_tres"].includes(option.value)) {
+        option.textContent = option.textContent.replace(" [Pro]", "") + " [Pro Only]";
+      }
+    }
+  } else {
+    for (const option of optExportFormat.options) {
+      option.textContent = option.textContent.replace(" [Pro]", "");
+    }
+  }
+}
+
+function announce(msg) {
+  liveAnnouncer.textContent = msg;
+}
+
+function showUpgradeNotice(reason) {
+  liteBanner.hidden = false;
+  liteBannerText.textContent = reason;
+}
+
+function hideUpgradeNotice() {
+  liteBanner.hidden = true;
+  liteBannerText.textContent = "";
+}
+
+function switchTab(target) {
+  const isAudit = target === "audit";
+  tabAudit.setAttribute("aria-selected", String(isAudit));
+  tabAudit.tabIndex = isAudit ? 0 : -1;
+  tabPacker.setAttribute("aria-selected", String(!isAudit));
+  tabPacker.tabIndex = isAudit ? -1 : 0;
+  panelAudit.hidden = !isAudit;
+  panelPacker.hidden = isAudit;
+}
+
+tabAudit.addEventListener("click", () => switchTab("audit"));
+tabPacker.addEventListener("click", () => switchTab("packer"));
+[tabAudit, tabPacker].forEach((tab) => {
+  tab.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      const next = tab === tabAudit ? tabPacker : tabAudit;
+      switchTab(next === tabAudit ? "audit" : "packer");
+      next.focus();
+    }
+  });
+});
+
+btnOpenUpgrade.addEventListener("click", () => {
+  if (typeof upgradeDialog.showModal === "function") {
+    upgradeDialog.showModal();
+  }
+});
+
+function formatBytes(bytes) {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+function setChecklistPill(el, ok, passText = "Found", failText = "Missing", failClass = "status-warn") {
+  el.className = `status-pill ${ok ? "status-pass" : failClass}`;
+  el.textContent = ok ? passText : failText;
+}
+
+function decodeImageAndAlpha(blob) {
+  return new Promise((resolve) => {
+    const url = URL.createObjectURL(blob);
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement("canvas");
+      c.width = img.naturalWidth;
+      c.height = img.naturalHeight;
+      const ctx = c.getContext("2d", { willReadFrequently: true });
+      ctx.drawImage(img, 0, 0);
+      const imageData = ctx.getImageData(0, 0, c.width, c.height);
+      const alphaStats = analyzeAlphaCoverage(imageData.data, c.width, c.height);
+      URL.revokeObjectURL(url);
+      resolve({
+        width: img.naturalWidth,
+        height: img.naturalHeight,
+        isEmptyAlpha: alphaStats.isEmpty,
+        imgElement: img,
+        canvasSource: c,
+      });
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      resolve({ width: 0, height: 0, isEmptyAlpha: true, imgElement: null, canvasSource: null });
+    };
+    img.src = url;
+  });
+}
+
+async function inspectBrowserFiles(fileList) {
+  const inspected = [];
+  for (const file of fileList) {
+    const relPath = file.webkitRelativePath || file.name;
+    const ext = file.name.includes(".") ? "." + file.name.split(".").pop().toLowerCase() : "";
+    const entry = {
+      path: relPath,
+      name: file.name,
+      size: file.size,
+      ext,
+    };
+
+    if ([".png", ".webp", ".jpg", ".jpeg", ".gif", ".bmp"].includes(ext) && file.size > 0) {
+      const meta = await decodeImageAndAlpha(file);
+      entry.width = meta.width;
+      entry.height = meta.height;
+      entry.isEmptyAlpha = meta.isEmptyAlpha;
+      entry.canvasSource = meta.canvasSource;
+    } else if (ext === ".wav" && file.size > 0) {
+      const slice = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+      const riff = String.fromCharCode(...slice.slice(0, 4));
+      const wave = String.fromCharCode(...slice.slice(8, 12));
+      entry.hasAudioHeaderValid = riff === "RIFF" && wave === "WAVE";
+    }
+    inspected.push(entry);
+  }
+  return inspected;
+}
+
+function drawPixelPattern(grid, palette, scale = 2) {
+  const rows = grid.length;
+  const cols = grid[0].length;
+  const c = document.createElement("canvas");
+  c.width = cols * scale;
+  c.height = rows * scale;
+  const ctx = c.getContext("2d");
+  for (let y = 0; y < rows; y += 1) {
+    for (let x = 0; x < cols; x += 1) {
+      const ch = grid[y][x];
+      if (ch === "." || !palette[ch]) continue;
+      ctx.fillStyle = palette[ch];
+      ctx.fillRect(x * scale, y * scale, scale, scale);
+    }
+  }
+  return c;
+}
+
+function buildSampleAssetPack() {
+  const knightPalette = {
+    K: "#0f172a",
+    S: "#94a3b8",
+    L: "#cbd5e1",
+    B: "#38bdf8",
+    F: "#f59e0b",
+    W: "#f8fafc",
+  };
+  const knightFrames = [
+    [
+      "....KKKK....",
+      "...KSSSSK...",
+      "..KSLLLLSK..",
+      "..KSKWWKSK..",
+      "...KKKKKK...",
+      "..KBBBBBBK..",
+      ".KKBFFFFBKK.",
+      ".KSBBBBBBK..",
+      "..KBBBBBBK..",
+      "...KK..KK...",
+      "...KK..KK...",
+      "..KKK..KKK..",
+    ],
+    [
+      "............",
+      "....KKKK....",
+      "...KSSSSK...",
+      "..KSLLLLSK..",
+      "..KSKWWKSK..",
+      "...KKKKKK...",
+      "..KBBBBBBK..",
+      ".KKBFFFFBKK.",
+      ".KSBBBBBBK..",
+      "..KBBBBBBK..",
+      "...KK..KK...",
+      "..KKK..KKK..",
+    ],
+    [
+      "....KKKK....",
+      "...KSSSSK...",
+      "..KSLLLLSK..",
+      "..KSKWWKSK..",
+      "...KKKKKK...",
+      "..KBBBBBBK..",
+      ".KKBFFFFBKK.",
+      ".KSBBBBBBK..",
+      "..KBBBBBBK..",
+      "...KK..KK...",
+      "..KK....KK..",
+      "..KK....KK..",
+    ],
+  ];
+
+  const slimePalette = {
+    D: "#166534",
+    G: "#22c55e",
+    H: "#86efac",
+    E: "#0f172a",
+    W: "#ffffff",
+  };
+  const slimeFrames = [
+    [
+      "............",
+      "............",
+      "....DDDD....",
+      "..DDGGGGDD..",
+      ".DGGHHHHGGD.",
+      ".DGGGEGGGED.",
+      ".DGGGWGGGWDD",
+      ".DGGGGGGGGD.",
+      ".DGGGGGGGGD.",
+      "..DDDDDDDD..",
+      "............",
+      "............",
+    ],
+    [
+      "............",
+      "....DDDD....",
+      "...DGGGGD...",
+      "..DGGHHGGD..",
+      "..DGGEGGED..",
+      "..DGGWGGWD..",
+      "..DGGGGGGD..",
+      "..DGGGGGGD..",
+      "...DDDDDD...",
+      "............",
+      "............",
+      "............",
+    ],
+    [
+      "............",
+      "............",
+      "............",
+      "...DDDDDD...",
+      ".DDGGGGGGDD.",
+      "DGGGHHHHGGGD",
+      "DGGGEGGGEGGD",
+      "DGGGGGGGGGGD",
+      ".DDDDDDDDDD.",
+      "............",
+      "............",
+      "............",
+    ],
+  ];
+
+  const files = [
+    { path: "LICENSE.txt", name: "LICENSE.txt", size: 1024, ext: ".txt" },
+    { path: "README.md", name: "README.md", size: 640, ext: ".md" },
+  ];
+
+  knightFrames.forEach((grid, idx) => {
+    const c = drawPixelPattern(grid, knightPalette, 2); // 24x24, wait let's use 16x16 or 32x32 for POT!
+    // Pad cleanly into 32x32 POT canvas
+    const pot = document.createElement("canvas");
+    pot.width = 32;
+    pot.height = 32;
+    pot.getContext("2d").drawImage(c, 4, 4);
+    files.push({
+      path: `sprites/knight_idle_0${idx + 1}.png`,
+      name: `knight_idle_0${idx + 1}.png`,
+      size: 740 + idx * 18,
+      ext: ".png",
+      width: 32,
+      height: 32,
+      isEmptyAlpha: false,
+      canvasSource: pot,
+    });
+  });
+
+  slimeFrames.forEach((grid, idx) => {
+    const c = drawPixelPattern(grid, slimePalette, 2);
+    const pot = document.createElement("canvas");
+    pot.width = 32;
+    pot.height = 32;
+    pot.getContext("2d").drawImage(c, 4, 6);
+    files.push({
+      path: `sprites/slime_bounce_0${idx + 1}.png`,
+      name: `slime_bounce_0${idx + 1}.png`,
+      size: 690 + idx * 14,
+      ext: ".png",
+      width: 32,
+      height: 32,
+      isEmptyAlpha: false,
+      canvasSource: pot,
+    });
+  });
+
+  // Intentional real-world creator mistakes caught by Preflight:
+  // 1) Space + parentheses + non-POT dimensions
+  const badJump = drawPixelPattern(knightFrames[0], knightPalette, 2);
+  const nonPot = document.createElement("canvas");
+  nonPot.width = 28;
+  nonPot.height = 28;
+  nonPot.getContext("2d").drawImage(badJump, 2, 2);
+  files.push({
+    path: "sprites/hero jump (1).png",
+    name: "hero jump (1).png",
+    size: 710,
+    ext: ".png",
+    width: 28,
+    height: 28,
+    isEmptyAlpha: false,
+    canvasSource: nonPot,
+  });
+
+  // 2) 100% transparent empty frame
+  const blankCanvas = document.createElement("canvas");
+  blankCanvas.width = 32;
+  blankCanvas.height = 32;
+  files.push({
+    path: "sprites/empty_fx_04.png",
+    name: "empty_fx_04.png",
+    size: 312,
+    ext: ".png",
+    width: 32,
+    height: 32,
+    isEmptyAlpha: true,
+    canvasSource: blankCanvas,
+  });
+
+  // 3) Valid WAV audio file
+  files.push({
+    path: "audio/sword_hit.wav",
+    name: "sword_hit.wav",
+    size: 4820,
+    ext: ".wav",
+    hasAudioHeaderValid: true,
+  });
+
+  return files;
+}
+
+function renderAudit() {
+  const hasFiles = state.files.length > 0;
+  btnClear.disabled = !hasFiles;
+  btnExportAudit.disabled = !hasFiles;
+
+  if (!hasFiles) {
+    state.auditReport = null;
+    badgeAuditCount.textContent = "0";
+    statVerdict.className = "status-pill status-pass";
+    statVerdict.textContent = "READY";
+    statScore.textContent = "—";
+    statFiles.textContent = "0";
+    statFails.textContent = "0";
+    statWarns.textContent = "0";
+    setChecklistPill(chkLicense, false, "Found", "Pending");
+    setChecklistPill(chkReadme, false, "Found", "Pending");
+    setChecklistPill(chkCredits, false, "Found", "Pending");
+    setChecklistPill(chkConsistency, false, "Match", "Pending");
+    packFindingsBox.hidden = true;
+    auditEmpty.hidden = false;
+    auditTableWrap.hidden = true;
+    hideUpgradeNotice();
+    return;
+  }
+
+  const report = auditAssetPack(state.files, {
+    edition: EDITION,
+    requirePot: chkRequirePot.checked,
+    maxTextureSize: 2048,
+  });
+  state.auditReport = report;
+
+  if (report.truncated) {
+    showUpgradeNotice(report.truncationReason);
+  } else {
+    hideUpgradeNotice();
+  }
+
+  badgeAuditCount.textContent = String(report.totalFilesAudited);
+  statVerdict.className = `status-pill status-${report.summary.verdict.toLowerCase()}`;
+  statVerdict.textContent = report.summary.verdict;
+  statScore.textContent = `${report.summary.score}/100`;
+  statFiles.textContent = String(report.totalFilesAudited);
+  statFails.textContent = String(report.summary.failCount);
+  statWarns.textContent = String(report.summary.warnCount);
+
+  setChecklistPill(chkLicense, report.hasLicense, "Found", "Missing", "status-fail");
+  setChecklistPill(chkReadme, report.hasReadme, "Found", "Missing", "status-warn");
+  setChecklistPill(chkCredits, report.hasCredits, "Found", "Missing", "status-warn");
+  setChecklistPill(
+    chkConsistency,
+    report.frameConsistency.consistent,
+    report.frameConsistency.dominantSize || "OK",
+    `${report.frameConsistency.mismatchedFiles.length} mismatch`,
+    "status-warn"
+  );
+
+  const packFindings = report.findings.filter((f) => f.file === "<pack-root>" || f.code === "INCONSISTENT_FRAME_SIZE");
+  if (packFindings.length > 0) {
+    packFindingsBox.hidden = false;
+    packFindingsList.innerHTML = "";
+    for (const pf of packFindings) {
+      const li = document.createElement("li");
+      li.textContent = `[${pf.severity.toUpperCase()}] ${pf.message}`;
+      packFindingsList.appendChild(li);
+    }
+  } else {
+    packFindingsBox.hidden = true;
+  }
+
+  auditEmpty.hidden = true;
+  auditTableWrap.hidden = false;
+
+  const q = state.searchQuery.trim().toLowerCase();
+  const severityRank = { fail: 0, warn: 1, pass: 2 };
+  const rows = report.fileResults
+    .filter((r) => {
+      if (state.filterSeverity !== "all" && r.status !== state.filterSeverity) return false;
+      if (q && !r.path.toLowerCase().includes(q)) return false;
+      return true;
+    })
+    .slice()
+    .sort((a, b) => (severityRank[a.status] ?? 9) - (severityRank[b.status] ?? 9));
+
+  auditTbody.innerHTML = "";
+  for (const row of rows) {
+    const tr = document.createElement("tr");
+
+    const tdStatus = document.createElement("td");
+    const pill = document.createElement("span");
+    pill.className = `status-pill status-${row.status}`;
+    pill.textContent = row.status;
+    tdStatus.appendChild(pill);
+
+    const tdPath = document.createElement("td");
+    tdPath.className = "mono";
+    tdPath.textContent = row.path;
+
+    const tdDims = document.createElement("td");
+    tdDims.className = "mono nowrap";
+    tdDims.textContent = row.width && row.height ? `${row.width}x${row.height}` : "—";
+
+    const tdSize = document.createElement("td");
+    tdSize.className = "mono nowrap";
+    tdSize.textContent = formatBytes(row.size);
+
+    const tdDiag = document.createElement("td");
+    if (row.issues.length === 0) {
+      tdDiag.style.color = "var(--text-secondary)";
+      tdDiag.textContent = "Clean";
+    } else {
+      const ul = document.createElement("ul");
+      ul.className = "issue-list";
+      for (const issue of row.issues) {
+        const li = document.createElement("li");
+        li.textContent = `${issue.code}: ${issue.message}`;
+        ul.appendChild(li);
+      }
+      tdDiag.appendChild(ul);
+    }
+
+    tr.append(tdStatus, tdPath, tdDims, tdSize, tdDiag);
+    auditTbody.appendChild(tr);
+  }
+}
+
+function getPackableSprites() {
+  return state.files.filter((f) => {
+    if (!f.canvasSource || f.width <= 0 || f.height <= 0) return false;
+    if (optSkipEmpty.checked && f.isEmptyAlpha) return false;
+    return true;
+  });
+}
+
+function renderPacker() {
+  const sprites = getPackableSprites();
+  badgeSpriteCount.textContent = String(sprites.length);
+
+  if (sprites.length === 0) {
+    state.layout = null;
+    sheetCanvas.hidden = true;
+    packerEmpty.hidden = false;
+    sheetMetrics.textContent = "No sprite frames loaded";
+    btnDownloadPng.disabled = true;
+    btnCopyMeta.disabled = true;
+    btnDownloadMeta.disabled = true;
+    metaPreview.textContent = "// Load sprite frames to preview Godot .tres, JSON, Unity, or CSS metadata.";
+    drawAnimationFrame();
+    return;
+  }
+
+  const layout = computeSpriteSheetLayout(
+    sprites.map((s) => ({ name: s.name, width: s.width, height: s.height })),
+    {
+      columns: Number(optColumns.value) || 4,
+      padding: Number(optPadding.value) || 0,
+      margin: Number(optMargin.value) || 0,
+      snapPot: optSnapPot.checked,
+      edition: EDITION,
+    }
+  );
+  state.layout = layout;
+
+  if (layout.truncated) {
+    showUpgradeNotice(layout.truncationReason);
+  }
+
+  // Render exact 1:1 sprite sheet canvas (for PNG download & crisp CSS zoom)
+  sheetCanvas.width = layout.sheetWidth;
+  sheetCanvas.height = layout.sheetHeight;
+  const zoom = Number(optZoom.value) || 2;
+  sheetCanvas.style.width = `${layout.sheetWidth * zoom}px`;
+  sheetCanvas.style.height = `${layout.sheetHeight * zoom}px`;
+
+  const ctx = sheetCanvas.getContext("2d");
+  ctx.clearRect(0, 0, layout.sheetWidth, layout.sheetHeight);
+  ctx.imageSmoothingEnabled = false;
+
+  for (const p of layout.placements) {
+    const sprite = sprites[p.index];
+    if (sprite?.canvasSource) {
+      ctx.drawImage(sprite.canvasSource, p.x, p.y);
+    }
+    if (optShowGrid.checked) {
+      ctx.save();
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.55)";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(p.cellX + 0.5, p.cellY + 0.5, p.cellW - 1, p.cellH - 1);
+      ctx.restore();
+    }
+  }
+
+  sheetCanvas.hidden = false;
+  packerEmpty.hidden = true;
+  const potTag = isPowerOfTwo(layout.sheetWidth) && isPowerOfTwo(layout.sheetHeight) ? "POT OK" : "Non-POT";
+  sheetMetrics.textContent = `${layout.sheetWidth}x${layout.sheetHeight} px | ${layout.columns}x${layout.rows} grid | Fill ${layout.fillEfficiency}% | ${potTag}`;
+
+  // Metadata preview
+  const format = optExportFormat.value;
+  metaFormatLabel.textContent = format;
+  const gate = evaluateGate(EDITION, "export_format", format);
+
+  if (!gate.allowed) {
+    showUpgradeNotice(gate.reason);
+    metaPreview.textContent = `// ${gate.reason}\n// Switch to JSON or Godot .tres in Lite mode, or use the offline Pro bundle.`;
+    btnCopyMeta.disabled = true;
+    btnDownloadMeta.disabled = true;
+  } else {
+    const animName = (optAnimName.value || "hero_sprites").trim();
+    const manifestText = generateExportManifest(layout, {
+      format,
+      sheetFilename: `${animName}.png`,
+      animationName: animName,
+      fps: Number(optFps.value) || 8,
+      edition: EDITION,
+    });
+    metaPreview.textContent = manifestText;
+    btnCopyMeta.disabled = false;
+    btnDownloadMeta.disabled = false;
+  }
+
+  btnDownloadPng.disabled = false;
+  state.animIndex = 0;
+  drawAnimationFrame();
+}
+
+function drawAnimationFrame() {
+  const sprites = getPackableSprites();
+  const ctx = animCanvas.getContext("2d");
+  ctx.clearRect(0, 0, animCanvas.width, animCanvas.height);
+
+  if (sprites.length === 0) {
+    animFrameLabel.textContent = "Frame 0/0";
+    return;
+  }
+
+  const idx = state.animIndex % sprites.length;
+  const frame = sprites[idx];
+  animFrameLabel.textContent = `Frame ${idx + 1}/${sprites.length}`;
+
+  if (frame?.canvasSource) {
+    ctx.imageSmoothingEnabled = false;
+    const scale = Math.min(44 / frame.width, 44 / frame.height);
+    const dw = Math.max(1, Math.floor(frame.width * scale));
+    const dh = Math.max(1, Math.floor(frame.height * scale));
+    const dx = Math.floor((animCanvas.width - dw) / 2);
+    const dy = Math.floor((animCanvas.height - dh) / 2);
+    ctx.drawImage(frame.canvasSource, dx, dy, dw, dh);
+  }
+}
+
+function restartAnimLoop() {
+  if (state.animTimer) clearInterval(state.animTimer);
+  const fps = Math.max(1, Number(optFps.value) || 8);
+  fpsReadout.textContent = String(fps);
+  if (!state.animPlaying) return;
+  state.animTimer = setInterval(() => {
+    const sprites = getPackableSprites();
+    if (sprites.length > 0) {
+      state.animIndex = (state.animIndex + 1) % sprites.length;
+      drawAnimationFrame();
+    }
+  }, Math.round(1000 / fps));
+}
+
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+async function loadFilesIntoWorkspace(rawFiles) {
+  const inspected = await inspectBrowserFiles(rawFiles);
+  state.files = inspected;
+  renderAudit();
+  renderPacker();
+  announce(`Loaded ${inspected.length} files for preflight audit and sprite packing.`);
+}
+
+// Event Wiring
+btnPickFiles.addEventListener("click", () => fileInput.click());
+btnPickFolder.addEventListener("click", () => folderInput.click());
+fileInput.addEventListener("change", (e) => {
+  if (e.target.files?.length) loadFilesIntoWorkspace(e.target.files);
+});
+folderInput.addEventListener("change", (e) => {
+  if (e.target.files?.length) loadFilesIntoWorkspace(e.target.files);
+});
+
+dropzone.addEventListener("dragover", (e) => {
+  e.preventDefault();
+  dropzone.classList.add("is-dragover");
+});
+dropzone.addEventListener("dragleave", () => dropzone.classList.remove("is-dragover"));
+dropzone.addEventListener("drop", (e) => {
+  e.preventDefault();
+  dropzone.classList.remove("is-dragover");
+  if (e.dataTransfer?.files?.length) {
+    loadFilesIntoWorkspace(e.dataTransfer.files);
+  }
+});
+
+btnLoadSample.addEventListener("click", () => {
+  state.files = buildSampleAssetPack();
+  renderAudit();
+  renderPacker();
+  announce("Loaded built-in sample pixel asset pack with 11 files.");
+});
+
+btnClear.addEventListener("click", () => {
+  state.files = [];
+  fileInput.value = "";
+  folderInput.value = "";
+  renderAudit();
+  renderPacker();
+  announce("Cleared loaded asset pack.");
+});
+
+chkRequirePot.addEventListener("change", renderAudit);
+
+document.querySelectorAll(".filter-pill").forEach((pill) => {
+  pill.addEventListener("click", () => {
+    state.filterSeverity = pill.dataset.filter || "all";
+    document.querySelectorAll(".filter-pill").forEach((p) => {
+      p.setAttribute("aria-pressed", String(p === pill));
+    });
+    renderAudit();
+  });
+});
+
+auditSearch.addEventListener("input", (e) => {
+  state.searchQuery = e.target.value || "";
+  renderAudit();
+});
+
+[optColumns, optPadding, optMargin, optZoom, optSnapPot, optShowGrid, optSkipEmpty, optAnimName, optExportFormat].forEach((ctrl) => {
+  ctrl.addEventListener("input", renderPacker);
+  ctrl.addEventListener("change", renderPacker);
+});
+
+optFps.addEventListener("input", () => {
+  restartAnimLoop();
+  renderPacker();
+});
+
+btnAnimToggle.addEventListener("click", () => {
+  state.animPlaying = !state.animPlaying;
+  btnAnimToggle.textContent = state.animPlaying ? "Pause" : "Play";
+  restartAnimLoop();
+});
+
+btnExportAudit.addEventListener("click", () => {
+  if (!state.auditReport) return;
+  const blob = new Blob([JSON.stringify(state.auditReport, null, 2)], { type: "application/json" });
+  downloadBlob(blob, "assetpack_preflight_report.json");
+});
+
+btnDownloadPng.addEventListener("click", () => {
+  if (!state.layout) return;
+  // Render a clean PNG without grid overlay lines
+  const sprites = getPackableSprites();
+  const cleanCanvas = document.createElement("canvas");
+  cleanCanvas.width = state.layout.sheetWidth;
+  cleanCanvas.height = state.layout.sheetHeight;
+  const ctx = cleanCanvas.getContext("2d");
+  ctx.imageSmoothingEnabled = false;
+  for (const p of state.layout.placements) {
+    const sprite = sprites[p.index];
+    if (sprite?.canvasSource) ctx.drawImage(sprite.canvasSource, p.x, p.y);
+  }
+  const animName = (optAnimName.value || "hero_sprites").trim();
+  cleanCanvas.toBlob((blob) => {
+    if (blob) downloadBlob(blob, `${animName}.png`);
+  }, "image/png");
+});
+
+btnCopyMeta.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(metaPreview.textContent);
+    btnCopyMeta.textContent = "Copied!";
+    setTimeout(() => {
+      btnCopyMeta.textContent = "Copy Metadata";
+    }, 1500);
+  } catch {
+    announce("Clipboard copy unavailable; use Download Metadata.");
+  }
+});
+
+btnDownloadMeta.addEventListener("click", () => {
+  const format = optExportFormat.value;
+  const animName = (optAnimName.value || "hero_sprites").trim();
+  const extMap = {
+    json: "json",
+    godot_tres: "tres",
+    unity_meta: "unity.json",
+    css: "css",
+    itch_manifest: "manifest.json",
+  };
+  const blob = new Blob([metaPreview.textContent], { type: "text/plain;charset=utf-8" });
+  downloadBlob(blob, `${animName}.${extMap[format] || "txt"}`);
+});
+
+// Initialize
+initEditionUi();
+restartAnimLoop();
+
+if (urlParams.get("sample") === "1") {
+  state.files = buildSampleAssetPack();
+  renderAudit();
+  renderPacker();
+}
+if (urlParams.get("tab") === "packer") {
+  switchTab("packer");
+}
+if (urlParams.get("pot") === "1") {
+  optSnapPot.checked = true;
+  renderPacker();
+}
+if (urlParams.get("format")) {
+  optExportFormat.value = urlParams.get("format");
+  renderPacker();
+}
+
+})();
+</script>
+</body>
+</html>
