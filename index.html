@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="assetpreflight-edition" content="lite">
-  <title>SpriteForge &amp; AssetPack Preflight</title>
+  <title>AtlasLint — Sprite Sheet Packer &amp; Asset Auditor</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2338bdf8' stroke-width='2'%3E%3Crect x='3' y='3' width='8' height='8' rx='1'/%3E%3Crect x='13' y='3' width='8' height='8' rx='1'/%3E%3Crect x='3' y='13' width='8' height='8' rx='1'/%3E%3Cpath d='M13 17l2.5 2.5L21 14'/%3E%3C/svg%3E">
   <style>
 :root {
   color-scheme: dark;
@@ -137,14 +138,14 @@ body {
 
 .brand-title {
   margin: 0;
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 650;
   letter-spacing: -0.01em;
 }
 
 .brand-sub {
   margin: 0;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text-secondary);
 }
 
@@ -159,9 +160,9 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 10px;
+  padding: 4px 12px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   border: 1px solid var(--border-strong);
   background: var(--bg-elevated);
@@ -185,14 +186,14 @@ body {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: 36px;
-  padding: 6px 12px;
+  min-height: 38px;
+  padding: 6px 13px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
   background: var(--bg-elevated);
   color: var(--text-primary);
   font-family: inherit;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 550;
   cursor: pointer;
   transition: background-color 150ms ease, border-color 150ms ease;
@@ -221,9 +222,9 @@ body {
 }
 
 .btn-sm {
-  min-height: 30px;
-  padding: 4px 10px;
-  font-size: 12px;
+  min-height: 34px;
+  padding: 4px 11px;
+  font-size: 14px;
 }
 
 .workspace {
@@ -288,13 +289,13 @@ body {
 
 .dropzone-title {
   margin: 0;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
 }
 
 .dropzone-desc {
   margin: 2px 0 0;
-  font-size: 12.5px;
+  font-size: 14px;
   color: var(--text-secondary);
 }
 
@@ -325,14 +326,14 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  min-height: 36px;
+  min-height: 38px;
   padding: 6px 14px;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
   background: transparent;
   color: var(--text-secondary);
   font-family: inherit;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
@@ -351,8 +352,8 @@ body {
 
 .tab-count {
   font-variant-numeric: tabular-nums;
-  font-size: 11.5px;
-  padding: 1px 6px;
+  font-size: 14px;
+  padding: 1px 7px;
   border-radius: 999px;
   background: var(--bg-panel);
   border: 1px solid var(--border);
@@ -370,12 +371,12 @@ body {
   border: 1px solid rgba(245, 158, 11, 0.35);
   background: var(--warn-bg);
   color: #fde68a;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .summary-strip {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   gap: 10px;
 }
 
@@ -390,13 +391,13 @@ body {
 }
 
 .stat-label {
-  font-size: 11.5px;
+  font-size: 14px;
   color: var(--text-secondary);
   font-weight: 500;
 }
 
 .stat-value {
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   line-height: 1.2;
@@ -406,9 +407,9 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 2px 8px;
+  padding: 2px 9px;
   border-radius: 999px;
-  font-size: 11.5px;
+  font-size: 14px;
   font-weight: 650;
   text-transform: uppercase;
   letter-spacing: 0.03em;
@@ -436,9 +437,20 @@ body {
 
 .audit-grid {
   display: grid;
-  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
   gap: 14px;
+  margin-top: 14px;
   align-items: start;
+}
+
+.pack-findings-box {
+  margin-top: 14px;
+}
+
+.pack-findings-title {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: var(--text-secondary);
 }
 
 .panel {
@@ -446,6 +458,8 @@ body {
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   overflow: hidden;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .panel-header {
@@ -461,7 +475,7 @@ body {
 
 .panel-title {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 15px;
   font-weight: 650;
 }
 
@@ -487,7 +501,7 @@ body {
   border-radius: var(--radius-sm);
   background: var(--bg-elevated);
   border: 1px solid var(--border);
-  font-size: 12.5px;
+  font-size: 14px;
 }
 
 .filter-toolbar {
@@ -499,18 +513,19 @@ body {
 
 .filter-pills {
   display: inline-flex;
-  gap: 4px;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
 .filter-pill {
-  min-height: 28px;
-  padding: 3px 9px;
+  min-height: 32px;
+  padding: 4px 11px;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--bg-panel);
   color: var(--text-secondary);
   font-family: inherit;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 550;
   cursor: pointer;
 }
@@ -527,20 +542,22 @@ body {
   color: var(--text-primary);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
-  padding: 5px 9px;
+  padding: 6px 10px;
   font-family: inherit;
-  font-size: 13px;
-  min-height: 32px;
+  font-size: 14px;
+  min-height: 36px;
+  max-width: 100%;
 }
 
 .table-wrap {
   overflow-x: auto;
+  max-width: 100%;
 }
 
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 th,
@@ -552,7 +569,7 @@ td {
 }
 
 th {
-  font-size: 11.5px;
+  font-size: 14px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--text-secondary);
@@ -563,9 +580,17 @@ tr:last-child td {
   border-bottom: none;
 }
 
+.diag-clean {
+  color: var(--text-secondary);
+}
+
 .mono {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 14px;
+}
+
+.muted-mono {
+  color: var(--text-secondary);
 }
 
 .nowrap {
@@ -579,14 +604,21 @@ tr:last-child td {
   flex-direction: column;
   gap: 3px;
   color: var(--text-secondary);
-  font-size: 12.5px;
+  font-size: 14px;
 }
 
 .packer-grid {
   display: grid;
-  grid-template-columns: minmax(0, 290px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
   gap: 14px;
   align-items: start;
+}
+
+.packer-main-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
 }
 
 .form-stack {
@@ -602,7 +634,7 @@ tr:last-child td {
 }
 
 .field label {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--text-secondary);
 }
@@ -617,12 +649,106 @@ tr:last-child td {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: 14px;
   cursor: pointer;
+}
+
+.form-check input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.divider {
+  border: 0;
+  border-top: 1px solid var(--border);
+  width: 100%;
+  margin: 2px 0;
+}
+
+.frame-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.frame-picker-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.frame-picker-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.frame-picker-actions {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.frame-picker-list {
+  max-height: 190px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-canvas);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.frame-picker-empty {
+  margin: 0;
+  padding: 8px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.frame-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.frame-item:hover {
+  background: var(--bg-elevated);
+}
+
+.frame-item-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.frame-item-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.frame-item-dims {
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  flex-shrink: 0;
 }
 
 .canvas-stage {
   min-height: 310px;
+  max-width: 100%;
   padding: 18px;
   display: flex;
   align-items: center;
@@ -644,6 +770,10 @@ tr:last-child td {
   border: 1px solid rgba(56, 189, 248, 0.35);
 }
 
+.anim-canvas {
+  border: none;
+}
+
 .anim-box {
   display: flex;
   align-items: center;
@@ -652,6 +782,19 @@ tr:last-child td {
   border-radius: var(--radius-md);
   background: var(--bg-elevated);
   border: 1px solid var(--border);
+}
+
+.anim-controls {
+  flex: 1;
+  min-width: 0;
+}
+
+.anim-controls-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 6px;
 }
 
 .anim-stage {
@@ -672,6 +815,13 @@ tr:last-child td {
   flex-shrink: 0;
 }
 
+.export-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
 .code-preview {
   margin: 0;
   padding: 12px;
@@ -679,7 +829,7 @@ tr:last-child td {
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.45;
   color: #cbd5e1;
   max-height: 220px;
@@ -703,8 +853,8 @@ tr:last-child td {
   padding: 12px 20px;
   border-top: 1px solid var(--border);
   background: var(--bg-panel);
-  color: var(--text-muted);
-  font-size: 12px;
+  color: var(--text-secondary);
+  font-size: 14px;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -721,17 +871,68 @@ dialog {
   width: calc(100vw - 32px);
 }
 
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
 dialog::backdrop {
   background: rgba(5, 8, 14, 0.72);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elevated);
+}
+
+.dialog-header h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.dialog-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-panel);
+  color: var(--text-primary);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.dialog-close-btn:hover {
+  background: var(--bg-hover);
+  border-color: #4f5f80;
 }
 
 .dialog-body {
   padding: 18px 20px;
 }
 
-.dialog-body h2 {
-  margin: 0 0 8px;
-  font-size: 17px;
+.dialog-lead {
+  margin: 0 0 10px;
+  color: var(--text-secondary);
+}
+
+.dialog-features {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .dialog-actions {
@@ -741,6 +942,28 @@ dialog::backdrop {
   padding: 12px 20px;
   border-top: 1px solid var(--border);
   background: var(--bg-elevated);
+}
+
+@media (max-width: 991px) {
+  .btn,
+  .btn-sm,
+  .tab-btn,
+  .filter-pill,
+  .input,
+  .select,
+  .dialog-close-btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .form-check {
+    min-height: 44px;
+  }
+
+  input[type="range"] {
+    min-height: 44px;
+    width: 100%;
+  }
 }
 
 @media (max-width: 920px) {
@@ -756,6 +979,12 @@ dialog::backdrop {
     padding-inline: 12px;
   }
   .check-row {
+    flex-wrap: wrap;
+  }
+  .field-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .anim-box {
     flex-wrap: wrap;
   }
 }
@@ -786,8 +1015,8 @@ dialog::backdrop {
           </svg>
         </div>
         <div>
-          <h1 class="brand-title">SpriteForge &amp; AssetPack Preflight</h1>
-          <p class="brand-sub">100% Local HTML5 Canvas Sprite Sheet Packer &amp; Asset Pack Auditor — Zero Uploads</p>
+          <h1 class="brand-title">AtlasLint</h1>
+          <p class="brand-sub">Offline Sprite Sheet Packer &amp; Asset Auditor — Zero Uploads</p>
         </div>
       </div>
 
@@ -841,7 +1070,7 @@ dialog::backdrop {
         </div>
 
         <div class="filter-toolbar">
-          <label class="checkbox-row">
+          <label class="checkbox-row form-check">
             <input id="chk-require-pot" type="checkbox">
             Strict Power-of-Two (POT)
           </label>
@@ -875,7 +1104,7 @@ dialog::backdrop {
           </div>
         </div>
 
-        <div class="audit-grid" style="margin-top: 14px;">
+        <div class="audit-grid">
           <aside class="panel" aria-label="Release hygiene checklist">
             <div class="panel-header">
               <h2 class="panel-title">Pack Release Checklist</h2>
@@ -888,8 +1117,8 @@ dialog::backdrop {
                 <li class="check-row"><span>Consistent Frame Size</span><span class="status-pill status-warn" id="chk-consistency">Pending</span></li>
               </ul>
 
-              <div id="pack-findings-box" style="margin-top: 14px;" hidden>
-                <h3 style="margin: 0 0 8px; font-size: 12.5px; color: var(--text-secondary);">Pack-Level Findings</h3>
+              <div id="pack-findings-box" class="pack-findings-box" hidden>
+                <h3 class="pack-findings-title">Pack-Level Findings</h3>
                 <ul id="pack-findings-list" class="issue-list"></ul>
               </div>
             </div>
@@ -970,30 +1199,45 @@ dialog::backdrop {
                 </div>
               </div>
 
-              <label class="checkbox-row">
+              <label class="checkbox-row form-check">
                 <input id="opt-snap-pot" type="checkbox">
                 Snap Sheet to Power-of-Two (POT)
               </label>
 
-              <label class="checkbox-row">
+              <label class="checkbox-row form-check">
                 <input id="opt-show-grid" type="checkbox" checked>
                 Show Slice Grid Overlay
               </label>
 
-              <label class="checkbox-row">
+              <label class="checkbox-row form-check">
                 <input id="opt-skip-empty" type="checkbox" checked>
                 Skip 100% Empty Transparent Frames
               </label>
 
-              <hr style="border: 0; border-top: 1px solid var(--border); width: 100%; margin: 2px 0;">
+              <hr class="divider">
+
+              <div class="frame-picker" aria-label="Filter sprite frames to pack">
+                <div class="frame-picker-header">
+                  <span class="frame-picker-label">Frames (<span id="frame-picker-count">0/0</span>)</span>
+                  <div class="frame-picker-actions">
+                    <button id="btn-frames-all" type="button" class="btn btn-sm" disabled>All</button>
+                    <button id="btn-frames-none" type="button" class="btn btn-sm" disabled>None</button>
+                  </div>
+                </div>
+                <div id="frame-picker-list" class="frame-picker-list" role="group" aria-label="Included sprite frames">
+                  <p class="frame-picker-empty">Load sprites to isolate animations.</p>
+                </div>
+              </div>
+
+              <hr class="divider">
 
               <div class="anim-box">
                 <div class="anim-stage">
-                  <canvas id="anim-canvas" width="48" height="48" class="pixel-canvas" style="border: none;"></canvas>
+                  <canvas id="anim-canvas" width="48" height="48" class="pixel-canvas anim-canvas"></canvas>
                 </div>
-                <div style="flex: 1; min-width: 0;">
-                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px;">
-                    <span id="anim-frame-label" class="mono" style="color: var(--text-secondary);">Frame 0/0</span>
+                <div class="anim-controls">
+                  <div class="anim-controls-top">
+                    <span id="anim-frame-label" class="mono muted-mono">Frame 0/0</span>
                     <button id="btn-anim-toggle" type="button" class="btn btn-sm">Pause</button>
                   </div>
                   <div class="field">
@@ -1019,7 +1263,7 @@ dialog::backdrop {
                 </select>
               </div>
 
-              <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 4px;">
+              <div class="export-actions">
                 <button id="btn-download-png" type="button" class="btn btn-primary" disabled>Download Packed Sheet PNG</button>
                 <div class="field-row">
                   <button id="btn-copy-meta" type="button" class="btn btn-sm" disabled>Copy Metadata</button>
@@ -1029,11 +1273,11 @@ dialog::backdrop {
             </div>
           </aside>
 
-          <div style="display: flex; flex-direction: column; gap: 14px;">
+          <div class="packer-main-col">
             <section class="panel" aria-label="Packed sprite sheet canvas">
               <div class="panel-header">
                 <h2 class="panel-title">Packed Sprite Sheet</h2>
-                <span id="sheet-metrics" class="mono" style="color: var(--text-secondary);">No sprite frames loaded</span>
+                <span id="sheet-metrics" class="mono muted-mono">No sprite frames loaded</span>
               </div>
               <div class="canvas-stage">
                 <canvas id="sheet-canvas" width="256" height="128" class="pixel-canvas" hidden></canvas>
@@ -1047,7 +1291,7 @@ dialog::backdrop {
             <section class="panel" aria-label="Generated engine metadata">
               <div class="panel-header">
                 <h2 class="panel-title">Generated Engine Metadata Preview</h2>
-                <span id="meta-format-label" class="mono" style="color: var(--text-secondary);">json</span>
+                <span id="meta-format-label" class="mono muted-mono">json</span>
               </div>
               <div class="panel-body">
                 <pre id="meta-preview" class="code-preview" role="region" aria-label="Generated sprite sheet metadata" tabindex="0">// Load sprite frames to preview Godot .tres, JSON, Unity, or CSS metadata.</pre>
@@ -1059,18 +1303,23 @@ dialog::backdrop {
     </main>
 
     <footer class="footer">
-      <span>SpriteForge &amp; AssetPack Preflight v1.0.0 — 100% Offline Client-Side Tooling</span>
+      <span>AtlasLint v1.0.0 — 100% Offline Client-Side Tooling</span>
       <span>No files ever leave your browser.</span>
     </footer>
   </div>
 
   <dialog id="upgrade-dialog" closedby="any" aria-labelledby="upgrade-title">
-    <div class="dialog-body">
+    <div class="dialog-header">
       <h2 id="upgrade-title">Unlock Full Offline Pro Bundle</h2>
-      <p style="margin: 0 0 10px; color: var(--text-secondary);">
+      <form method="dialog">
+        <button id="btn-close-upgrade" type="submit" class="dialog-close-btn" aria-label="Close dialog">&times;</button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <p class="dialog-lead">
         You are testing the browser-playable <strong>Lite Demo</strong> (up to 12 audit files, 16 sprite frames / 4x4 grid, JSON &amp; Godot <code>.tres</code>).
       </p>
-      <ul style="margin: 0; padding-left: 18px; color: var(--text-secondary); display: flex; flex-direction: column; gap: 4px;">
+      <ul class="dialog-features">
         <li>Unlimited batch file &amp; folder auditing offline</li>
         <li>Unlimited sprite sheet dimensions &amp; column counts</li>
         <li>Unity Meta, CSS Sprites, and Itch.io Manifest exporters</li>
@@ -1089,7 +1338,7 @@ dialog::backdrop {
 (() => {
 'use strict';
 /**
- * SpriteForge & AssetPack Preflight — Core Engine (Zero Dependencies)
+ * AtlasLint — Core Engine (Zero Dependencies)
  * Works natively in modern browsers (ES Module) and Node.js 18+.
  */
 
@@ -1371,6 +1620,22 @@ function detectFrameSizeConsistency(imageFiles) {
   };
 }
 
+function detectCommonRoot(files) {
+  if (!files || files.length === 0) return null;
+  let root = null;
+  for (const file of files) {
+    const relPath = String(file.path || file.name || "").replace(/\\/g, "/").replace(/^(?:\.\/)+/, "");
+    const parts = relPath.split("/").filter(Boolean);
+    if (parts.length < 2) return null;
+    if (root === null) {
+      root = parts[0];
+    } else if (parts[0] !== root) {
+      return null;
+    }
+  }
+  return root;
+}
+
 /**
  * Audit a collection of asset pack files.
  * Each file descriptor: { path, name, size, ext, width?, height?, isEmptyAlpha?, hasAudioHeaderValid? }
@@ -1381,6 +1646,7 @@ function auditAssetPack(files, options = {}) {
   const gate = evaluateGate(edition, "audit_files", list.length);
   const limits = getEditionLimits(edition);
   const auditedList = gate.allowed ? list : list.slice(0, limits.maxAuditFiles);
+  const commonRoot = detectCommonRoot(list);
 
   const findings = [];
   const fileResults = [];
@@ -1391,13 +1657,17 @@ function auditAssetPack(files, options = {}) {
   let hasCredits = false;
 
   for (const file of auditedList) {
-    const relPath = file.path || file.name || "";
-    const basename = (relPath.split("/").pop() || "").toLowerCase();
+    const relPath = String(file.path || file.name || "").replace(/\\/g, "/").replace(/^(?:\.\/)+/, "");
+    const parts = relPath.split("/").filter(Boolean);
+    const basename = (parts[parts.length - 1] || "").toLowerCase();
     const ext = (file.ext || (basename.includes(".") ? "." + basename.split(".").pop() : "")).toLowerCase();
+    const isPackRootDoc = parts.length === 1 || (commonRoot !== null && parts.length === 2 && parts[0] === commonRoot);
 
-    if (/^(license|copying)(\.(txt|md))?$/.test(basename)) hasLicense = true;
-    if (/^readme(\.(txt|md))?$/.test(basename)) hasReadme = true;
-    if (/^(credits|authors|attribution)(\.(txt|md))?$/.test(basename)) hasCredits = true;
+    if (isPackRootDoc) {
+      if (/^(license|copying)(\.(txt|md))?$/.test(basename)) hasLicense = true;
+      if (/^readme(\.(txt|md))?$/.test(basename)) hasReadme = true;
+      if (/^(credits|authors|attribution)(\.(txt|md))?$/.test(basename)) hasCredits = true;
+    }
 
     const itemIssues = [];
 
@@ -1675,7 +1945,7 @@ function generateExportManifest(layout, options = {}) {
       {
         frames: framesObj,
         meta: {
-          app: "SpriteForge & AssetPack Preflight",
+          app: "AtlasLint",
           version: "1.0.0",
           image: sheetFilename,
           format: "RGBA8888",
@@ -1803,6 +2073,7 @@ const EDITION = (urlParams.get("edition") || metaEdition || "pro").toLowerCase()
 
 const state = {
   files: [], // { path, name, size, ext, width, height, isEmptyAlpha, hasAudioHeaderValid, imgElement }
+  excludedFrames: new Set(),
   auditReport: null,
   layout: null,
   filterSeverity: "all",
@@ -1862,6 +2133,10 @@ const optZoom = document.getElementById("opt-zoom");
 const optSnapPot = document.getElementById("opt-snap-pot");
 const optShowGrid = document.getElementById("opt-show-grid");
 const optSkipEmpty = document.getElementById("opt-skip-empty");
+const framePickerCount = document.getElementById("frame-picker-count");
+const framePickerList = document.getElementById("frame-picker-list");
+const btnFramesAll = document.getElementById("btn-frames-all");
+const btnFramesNone = document.getElementById("btn-frames-none");
 const optFps = document.getElementById("opt-fps");
 const fpsReadout = document.getElementById("fps-readout");
 const optAnimName = document.getElementById("opt-anim-name");
@@ -1937,6 +2212,23 @@ btnOpenUpgrade.addEventListener("click", () => {
     upgradeDialog.showModal();
   }
 });
+
+if (upgradeDialog && !("closedBy" in HTMLDialogElement.prototype)) {
+  const isOutsideDialog = (e) => {
+    const r = upgradeDialog.getBoundingClientRect();
+    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  };
+  let pressedOutside = false;
+  upgradeDialog.addEventListener("pointerdown", (e) => {
+    pressedOutside = isOutsideDialog(e);
+  });
+  upgradeDialog.addEventListener("pointerup", (e) => {
+    if (pressedOutside && isOutsideDialog(e)) {
+      upgradeDialog.close();
+    }
+    pressedOutside = false;
+  });
+}
 
 function formatBytes(bytes) {
   if (bytes < 1024) return `${bytes} B`;
@@ -2326,7 +2618,7 @@ function renderAudit() {
 
     const tdDiag = document.createElement("td");
     if (row.issues.length === 0) {
-      tdDiag.style.color = "var(--text-secondary)";
+      tdDiag.className = "diag-clean";
       tdDiag.textContent = "Clean";
     } else {
       const ul = document.createElement("ul");
@@ -2344,7 +2636,7 @@ function renderAudit() {
   }
 }
 
-function getPackableSprites() {
+function getCandidateSprites() {
   return state.files.filter((f) => {
     if (!f.canvasSource || f.width <= 0 || f.height <= 0) return false;
     if (optSkipEmpty.checked && f.isEmptyAlpha) return false;
@@ -2352,7 +2644,71 @@ function getPackableSprites() {
   });
 }
 
+function getPackableSprites() {
+  return getCandidateSprites().filter((f) => !state.excludedFrames.has(f.path));
+}
+
+function updateFramePickerCount() {
+  const candidates = getCandidateSprites();
+  const included = candidates.filter((f) => !state.excludedFrames.has(f.path));
+  framePickerCount.textContent = `${included.length}/${candidates.length}`;
+  btnFramesAll.disabled = candidates.length === 0 || included.length === candidates.length;
+  btnFramesNone.disabled = candidates.length === 0 || included.length === 0;
+}
+
+function renderFramePicker() {
+  const candidates = getCandidateSprites();
+  framePickerList.innerHTML = "";
+
+  if (candidates.length === 0) {
+    const p = document.createElement("p");
+    p.className = "frame-picker-empty";
+    p.textContent = "Load sprites to isolate animations.";
+    framePickerList.appendChild(p);
+    updateFramePickerCount();
+    return;
+  }
+
+  for (const sprite of candidates) {
+    const label = document.createElement("label");
+    label.className = "frame-item form-check";
+    label.title = sprite.path;
+
+    const left = document.createElement("span");
+    left.className = "frame-item-left";
+
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.checked = !state.excludedFrames.has(sprite.path);
+    cb.addEventListener("change", () => {
+      if (cb.checked) {
+        state.excludedFrames.delete(sprite.path);
+      } else {
+        state.excludedFrames.add(sprite.path);
+      }
+      updateFramePickerCount();
+      renderPacker();
+    });
+
+    const nameSpan = document.createElement("span");
+    nameSpan.className = "frame-item-name";
+    nameSpan.textContent = sprite.name;
+
+    left.append(cb, nameSpan);
+
+    const dimsSpan = document.createElement("span");
+    dimsSpan.className = "frame-item-dims";
+    dimsSpan.textContent = `${sprite.width}x${sprite.height}`;
+
+    label.append(left, dimsSpan);
+    framePickerList.appendChild(label);
+  }
+
+  updateFramePickerCount();
+}
+
 function renderPacker() {
+  const candidates = getCandidateSprites();
   const sprites = getPackableSprites();
   badgeSpriteCount.textContent = String(sprites.length);
 
@@ -2360,11 +2716,14 @@ function renderPacker() {
     state.layout = null;
     sheetCanvas.hidden = true;
     packerEmpty.hidden = false;
-    sheetMetrics.textContent = "No sprite frames loaded";
+    sheetMetrics.textContent = candidates.length > 0 ? "0 frames selected" : "No sprite frames loaded";
     btnDownloadPng.disabled = true;
     btnCopyMeta.disabled = true;
     btnDownloadMeta.disabled = true;
-    metaPreview.textContent = "// Load sprite frames to preview Godot .tres, JSON, Unity, or CSS metadata.";
+    metaPreview.textContent =
+      candidates.length > 0
+        ? "// Select at least one sprite frame in the Frames list to pack and preview metadata."
+        : "// Load sprite frames to preview Godot .tres, JSON, Unity, or CSS metadata.";
     drawAnimationFrame();
     return;
   }
@@ -2497,7 +2856,9 @@ function downloadBlob(blob, filename) {
 async function loadFilesIntoWorkspace(rawFiles) {
   const inspected = await inspectBrowserFiles(rawFiles);
   state.files = inspected;
+  state.excludedFrames.clear();
   renderAudit();
+  renderFramePicker();
   renderPacker();
   announce(`Loaded ${inspected.length} files for preflight audit and sprite packing.`);
 }
@@ -2527,16 +2888,20 @@ dropzone.addEventListener("drop", (e) => {
 
 btnLoadSample.addEventListener("click", () => {
   state.files = buildSampleAssetPack();
+  state.excludedFrames.clear();
   renderAudit();
+  renderFramePicker();
   renderPacker();
   announce("Loaded built-in sample pixel asset pack with 11 files.");
 });
 
 btnClear.addEventListener("click", () => {
   state.files = [];
+  state.excludedFrames.clear();
   fileInput.value = "";
   folderInput.value = "";
   renderAudit();
+  renderFramePicker();
   renderPacker();
   announce("Cleared loaded asset pack.");
 });
@@ -2558,9 +2923,28 @@ auditSearch.addEventListener("input", (e) => {
   renderAudit();
 });
 
-[optColumns, optPadding, optMargin, optZoom, optSnapPot, optShowGrid, optSkipEmpty, optAnimName, optExportFormat].forEach((ctrl) => {
+[optColumns, optPadding, optMargin, optZoom, optSnapPot, optShowGrid, optAnimName, optExportFormat].forEach((ctrl) => {
   ctrl.addEventListener("input", renderPacker);
   ctrl.addEventListener("change", renderPacker);
+});
+
+optSkipEmpty.addEventListener("change", () => {
+  renderFramePicker();
+  renderPacker();
+});
+
+btnFramesAll.addEventListener("click", () => {
+  state.excludedFrames.clear();
+  renderFramePicker();
+  renderPacker();
+});
+
+btnFramesNone.addEventListener("click", () => {
+  for (const sprite of getCandidateSprites()) {
+    state.excludedFrames.add(sprite.path);
+  }
+  renderFramePicker();
+  renderPacker();
 });
 
 optFps.addEventListener("input", () => {
@@ -2577,7 +2961,7 @@ btnAnimToggle.addEventListener("click", () => {
 btnExportAudit.addEventListener("click", () => {
   if (!state.auditReport) return;
   const blob = new Blob([JSON.stringify(state.auditReport, null, 2)], { type: "application/json" });
-  downloadBlob(blob, "assetpack_preflight_report.json");
+  downloadBlob(blob, "atlaslint_audit_report.json");
 });
 
 btnDownloadPng.addEventListener("click", () => {
@@ -2631,7 +3015,9 @@ restartAnimLoop();
 
 if (urlParams.get("sample") === "1") {
   state.files = buildSampleAssetPack();
+  state.excludedFrames.clear();
   renderAudit();
+  renderFramePicker();
   renderPacker();
 }
 if (urlParams.get("tab") === "packer") {
