@@ -609,7 +609,7 @@ tr:last-child td {
 
 .packer-grid {
   display: grid;
-  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 336px) minmax(0, 1fr);
   gap: 14px;
   align-items: start;
 }
@@ -822,6 +822,11 @@ tr:last-child td {
   margin-top: 4px;
 }
 
+.export-actions .field-row .btn-sm {
+  padding-inline: 8px;
+  white-space: nowrap;
+}
+
 .code-preview {
   margin: 0;
   padding: 12px;
@@ -966,8 +971,17 @@ dialog::backdrop {
   }
 }
 
+@media (max-width: 1080px) {
+  .audit-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .checklist {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 920px) {
-  .audit-grid,
   .packer-grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -977,6 +991,9 @@ dialog::backdrop {
   .topbar,
   .workspace {
     padding-inline: 12px;
+  }
+  .checklist {
+    grid-template-columns: minmax(0, 1fr);
   }
   .check-row {
     flex-wrap: wrap;
